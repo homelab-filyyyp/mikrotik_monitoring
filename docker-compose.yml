@@ -22,6 +22,8 @@ services:
       - default
     labels:
       org.label-schema.group: "monitoring"
+    ports:
+      - 9090:9090
 
   # Grafana
   # https://github.com/stefanprodan/dockprom
@@ -66,8 +68,8 @@ services:
       - ./nginx/nginx-selfsigned.crt:/etc/nginx/ssl/nginx-selfsigned.crt
       - ./nginx/self-signed.conf:/etc/nginx/ssl/self-signed.conf
     ports:
-      - 80:80 # You may adjust to some unprivileged ports
-      - 443:443
+      - 8082:80 # You may adjust to some unprivileged ports
+#      - 443:443
     networks:
       - default
     restart: unless-stopped

@@ -3,4 +3,4 @@ modules:
     prober: icmp
     timeout: 5s
     icmp:
-      ttl: 10
+      ttl: 30
